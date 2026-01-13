@@ -10,13 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Dev test button and result */
-        #devTestBtn { position: fixed; right: 1rem; bottom: 1rem; background: #111; color: #fff; border-radius: 6px; padding: 0.6rem 0.8rem; z-index: 9999; box-shadow: 0 6px 18px rgba(0,0,0,0.25); cursor: pointer; border: none; font-weight: 600; }
-        #devTestResult { position: fixed; right: 1rem; bottom: 4.5rem; z-index: 10000; padding: 0.6rem 0.8rem; border-radius: 6px; color: #fff; display: none; font-weight: 600; }
-        #devTestResult.success { background: #2ecc71; display: block; }
-        #devTestResult.failure { background: #e74c3c; display: block; }
-    </style>
 </head>
 <body>
     <!-- Header -->
@@ -240,10 +233,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Dev test UI -->
-    <div id="devTestResult" role="status" aria-live="polite"></div>
-    <button id="devTestBtn" title="Rodar testes de carrinho">Rodar Testes</button>
 
     <script>
         // Menu Data
@@ -510,53 +499,6 @@
             renderCart();
             cartModal.classList.remove('active');
         });
-
-        // Dev test runner
-        const devTestBtn = document.getElementById('devTestBtn');
-        const devTestResult = document.getElementById('devTestResult');
-
-        function showDevResult(success, text) {
-            devTestResult.textContent = text;
-            devTestResult.className = success ? 'success' : 'failure';
-            devTestResult.style.display = 'block';
-            setTimeout(() => { devTestResult.className = ''; devTestResult.style.display = 'none'; }, 4500);
-        }
-
-        function runDevTests() {
-            // reset cart
-            cart.length = 0;
-            updateCartCount();
-            renderCart();
-
-            // perform actions
-            addToCart(4);
-            addToCart(4);
-            addToCart(5);
-            renderCart();
-
-            const entry4 = cart.find(c => c.id === 4);
-            const entry5 = cart.find(c => c.id === 5);
-            const qty4 = entry4 ? entry4.qty : 0;
-            const qty5 = entry5 ? entry5.qty : 0;
-            const expectedCount = cart.reduce((s, it) => s + it.qty, 0);
-            const expectedTotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
-            const totalText = `R$ ${expectedTotal.toFixed(2)}`;
-
-            // open cart modal for visual inspection
-            cartModal.classList.add('active');
-
-            // Use cart state for assertions (animation updates UI asynchronously)
-            if (qty4 === 2 && qty5 === 1 && expectedCount === 3) {
-                showDevResult(true, 'Teste do carrinho passou ✓ — ' + totalText);
-            } else {
-                showDevResult(false, 'Teste falhou. Veja console para detalhes.');
-                console.error('Dev test failed', { cart, qty4, qty5, expectedCount, totalText });
-            }
-        }
-
-        if (devTestBtn) {
-            devTestBtn.addEventListener('click', runDevTests);
-        }
 
         // Initial Render
         renderMenu();

@@ -557,9 +557,7 @@
             .cart-items {
                 max-height: calc(100vh - 240px);
             }
-            #devTestBtn { right: 0.75rem; bottom: 0.75rem; }
         }
-
         .cart-item {
             display: flex;
             justify-content: space-between;
