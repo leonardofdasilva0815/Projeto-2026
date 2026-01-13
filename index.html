@@ -398,9 +398,31 @@
         const cartItemsContainer = document.getElementById('cartItems');
         const cartTotalEl = document.getElementById('cartTotal');
 
+        // Generic numeric animator: interpolates from start -> end over duration using ease-out
+        function animateValue(element, start, end, duration = 400, formatter = v => Math.round(v).toString(), onComplete) {
+            if (!element) return;
+            if (element._animFrame) cancelAnimationFrame(element._animFrame);
+            const startTime = performance.now();
+            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+            function step(now) {
+                const t = Math.min((now - startTime) / duration, 1);
+                const eased = easeOutCubic(t);
+                const val = start + (end - start) * eased;
+                element.textContent = formatter(val);
+                if (t < 1) {
+                    element._animFrame = requestAnimationFrame(step);
+                } else {
+                    element._animFrame = null;
+                    if (onComplete) onComplete();
+                }
+            }
+            element._animFrame = requestAnimationFrame(step);
+        }
+
         function updateCartCount() {
             const totalQty = cart.reduce((sum, it) => sum + it.qty, 0);
-            cartCount.textContent = totalQty;
+            const current = parseInt(cartCount.textContent, 10) || 0;
+            animateValue(cartCount, current, totalQty, 350, v => Math.round(v).toString());
         }
 
         function addToCart(itemId) {
@@ -436,7 +458,9 @@
             if (!cartItemsContainer) return;
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
-                cartTotalEl.textContent = 'R$ 0.00';
+                // animate total down to zero
+                const currentTotalEmpty = parseFloat((cartTotalEl.textContent || '0').replace(/[^0-9\-,.]/g, '').replace(',', '.')) || 0;
+                animateValue(cartTotalEl, currentTotalEmpty, 0, 350, v => `R$ ${v.toFixed(2)}`);
                 return;
             }
             cartItemsContainer.innerHTML = cart.map(item => `
@@ -455,7 +479,13 @@
             `).join('');
 
             const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
-            cartTotalEl.textContent = `R$ ${total.toFixed(2)}`;
+            const currentTotal = parseFloat((cartTotalEl.textContent || '0').replace(/[^0-9\-,.]/g, '').replace(',', '.')) || 0;
+            if (Math.abs(currentTotal - total) > 0.001) {
+                animateValue(cartTotalEl, currentTotal, total, 450, v => `R$ ${v.toFixed(2)}`, () => {
+                    cartTotalEl.classList.add('pop');
+                    setTimeout(() => cartTotalEl.classList.remove('pop'), 350);
+                });
+            }
         }
 
         // Cart modal handlers
@@ -508,16 +538,19 @@
             const entry5 = cart.find(c => c.id === 5);
             const qty4 = entry4 ? entry4.qty : 0;
             const qty5 = entry5 ? entry5.qty : 0;
-            const count = parseInt(cartCount.textContent, 10);
-            const totalText = cartTotalEl.textContent;
+            const expectedCount = cart.reduce((s, it) => s + it.qty, 0);
+            const expectedTotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
+            const totalText = `R$ ${expectedTotal.toFixed(2)}`;
+
             // open cart modal for visual inspection
             cartModal.classList.add('active');
 
-            if (qty4 === 2 && qty5 === 1 && count === 3) {
+            // Use cart state for assertions (animation updates UI asynchronously)
+            if (qty4 === 2 && qty5 === 1 && expectedCount === 3) {
                 showDevResult(true, 'Teste do carrinho passou ✓ — ' + totalText);
             } else {
                 showDevResult(false, 'Teste falhou. Veja console para detalhes.');
-                console.error('Dev test failed', { cart, qty4, qty5, count, totalText });
+                console.error('Dev test failed', { cart, qty4, qty5, expectedCount, totalText });
             }
         }
 

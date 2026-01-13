@@ -78,6 +78,19 @@
             font-size: 1.5rem;
         }
 
+        /* Logo burger emoji sizing */
+        .logo span {
+            font-size: 2.4rem; /* maior por padrão */
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .logo span { font-size: 3rem; }
+        }
+
         .logo h1 {
             font-size: 1.5rem;
             color: #D4AF37;
@@ -88,6 +101,44 @@
             font-size: 0.7rem;
             color: rgba(212, 175, 55, 0.7);
             margin: 0;
+        }
+
+        /* Cart button styles */
+        .cart-button {
+            background: transparent;
+            border: none;
+            color: #D4AF37;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.15s ease, background 0.15s;
+        }
+
+        .cart-button:hover { transform: scale(1.06); }
+
+        .cart-button i {
+            font-size: 2rem; /* cart icon reduced to 2.0rem */
+            line-height: 1;
+        }
+
+        #cartCount {
+            background: #D4AF37;
+            color: #000;
+            padding: 0.12rem 0.55rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            min-width: 1.4rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .cart-button i { font-size: 2.4rem; }
+            #cartCount { font-size: 1rem; padding: 0.18rem 0.6rem; min-width: 1.6rem; }
         }
 
         nav {
@@ -413,15 +464,15 @@
             }
         }
 
-        /* Cart modal customization: larger and yellow with white text */
+        /* Cart modal customization: light yellow background with black text */
         #cartModal .modal-content {
-            background: linear-gradient(180deg, #FFD700 0%, #F1C40F 100%);
-            color: #ffffff;
+            background: linear-gradient(180deg, #FFF8C6 0%, #FFF4A8 100%); /* light yellow */
+            color: #000000;
             max-width: 1100px;
             width: 95%;
             padding: 3rem;
             border-radius: 1rem;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
             display: grid;
             grid-template-columns: 1fr 360px;
             gap: 2rem;
@@ -441,7 +492,7 @@
 
         /* Right column summary */
         .cart-footer {
-            background: rgba(0,0,0,0.06);
+            background: #FFF7D6;
             padding: 1rem;
             border-radius: 0.6rem;
             height: fit-content;
@@ -450,6 +501,7 @@
             flex-direction: column;
             gap: 1rem;
             align-self: start;
+            border: 1px solid rgba(0,0,0,0.06);
         }
 
         .cart-footer .cart-total {
@@ -458,17 +510,28 @@
             font-size: 1.4rem;
         }
 
+        /* Animated total */
+        #cartTotal {
+            display: inline-block;
+            transition: transform 0.28s cubic-bezier(.2,.8,.2,1), color 0.28s;
+        }
+        #cartTotal.pop {
+            transform: scale(1.08);
+            color: #D4AF37;
+        }
+
         .cart-actions .btn-primary {
             background: #000;
             color: #FFD700;
             padding: 0.75rem 1rem;
             border-radius: 0.5rem;
+            border: none;
         }
 
         .cart-actions .btn-secondary {
             background: transparent;
             color: #000;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.12);
         }
 
         /* Responsive adjustments */
@@ -502,10 +565,11 @@
             justify-content: space-between;
             align-items: center;
             padding: 0.75rem;
-            background: rgba(255,255,255,0.07);
+            background: rgba(255,255,255,0.9);
             border-radius: 0.6rem;
             margin-bottom: 0.75rem;
-            color: #fff;
+            color: #000;
+            border: 1px solid rgba(0,0,0,0.04);
         }
 
         .cart-item-info {
@@ -515,39 +579,59 @@
 
         .cart-item-name {
             font-weight: 700;
-            color: #fff;
+            color: #000;
         }
 
         .cart-item-price {
-            color: #fff;
+            color: #000;
             font-weight: 600;
         }
 
         .cart-item-controls button {
-            background: rgba(255,255,255,0.12);
-            border: none;
-            color: #fff;
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.08);
+            color: #000;
             padding: 0.4rem 0.6rem;
             border-radius: 4px;
             cursor: pointer;
             margin-left: 0.4rem;
+            transition: background 0.12s, color 0.12s;
         }
+        .cart-item-controls button:hover { background: #000; color: #FFD700; border-color: rgba(0,0,0,0.12); }
+
+        /* Icons inside cart modal */
+        #cartModal .modal-content i {
+            color: #000;
+            transition: color 0.12s;
+        }
+
+        #cartModal .modal-close {
+            color: #000;
+        }
+
+        .cart-item-controls button i {
+            color: #000;
+        }
+        .cart-item-controls button:hover i { color: #FFD700; }
+
+        .cart-actions .btn-primary i { color: #FFD700; }
+        .cart-actions .btn-secondary i { color: #000; }
 
         .cart-footer .cart-total {
             font-weight: 800;
-            color: #fff;
+            color: #000;
             font-size: 1.2rem;
         }
 
         .cart-actions .btn-primary {
-            background: #fff;
-            color: #000;
+            background: #000;
+            color: #FFD700;
         }
 
         .cart-actions .btn-secondary {
             background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
+            color: #000;
+            border: 1px solid rgba(0,0,0,0.12);
         }
 
         .modal-close {
