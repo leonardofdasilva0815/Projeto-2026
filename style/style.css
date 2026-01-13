@@ -384,6 +384,15 @@
             display: block;
         }
 
+        /* Smaller card image for Combo Barreto */
+        .menu-item.combo-barreto .menu-item-image {
+            height: 130px; /* reduced height */
+        }
+
+        @media (min-width: 1024px) {
+            .menu-item.combo-barreto .menu-item-image { height: 150px; }
+        }
+
         .menu-item-content {
             padding: 1.5rem;
         }

@@ -310,7 +310,7 @@
                 : menuItems.filter(item => item.category === currentFilter);
 
             menuGrid.innerHTML = filtered.map(item => `
-                <div class="menu-item" onclick="openModal(${item.id})">
+                <div class="menu-item ${item.id === 5 ? 'combo-barreto' : ''}" onclick="openModal(${item.id})">
                     <div class="menu-item-image">
                         ${item.image ? `<img src="${item.image}" alt="${item.name}">` : item.emoji}
                     </div>
