@@ -94,17 +94,17 @@
         }
 
         .logo h1 {
-            /* balance between emoji and title at most viewports */
-            font-size: 2.6rem;
+            /* reduced size to sit better beside the emoji */
+            font-size: 1.8rem; /* smaller by default */
             color: #D4AF37;
             margin: 0;
             line-height: 1;
             font-weight: 700;
         }
 
-        /* Scale title up on larger screens to match emoji */
+        /* Slightly larger on wide screens to remain proportional */
         @media (min-width: 1024px) {
-            .logo h1 { font-size: 4rem; }
+            .logo h1 { font-size: 3rem; }
         }
 
         .logo p {
