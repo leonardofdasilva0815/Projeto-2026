@@ -10,16 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            background-image: url(img/hamburguer-artesanal.jpg);
-            width: auto;
-            background-repeat: no-repeat;          /* não repete */
-            background-position: center center;    /* centralizada */
-            background-size: cover;                /* cobre o viewport */
-            background-attachment: fixed;   
-        }
-    </style>
 </head>
 <body>
     <!-- Header -->
@@ -40,6 +30,11 @@
                 <a href="#sobre">Sobre</a>
                 <a href="#contato">Contato</a>
             </nav>
+
+            <button id="cartButton" class="cart-button" aria-label="Abrir carrinho">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </button>
         </div>
     </header>
 
@@ -221,6 +216,24 @@
         </div>
     </div>
 
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="cartModalClose">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Itens do carrinho serão inseridos aqui -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">Total: <span id="cartTotal">R$ 0.00</span></div>
+                <div class="cart-actions">
+                    <button class="btn btn-primary" id="checkoutBtn">Finalizar Pedido</button>
+                    <button class="btn btn-secondary" id="closeCartBtn">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Menu Data
         const menuItems = [
@@ -238,6 +251,7 @@
                 description: 'Duplo hambúrguer 180g, bacon crocante, queijo derretido, cebola caramelizada e molho gourmet',
                 price: 55.00,
                 emoji: '🍔',
+                image: 'img/barreto-premiun.jpg',
                 category: 'premium'
             },
             {
@@ -254,14 +268,18 @@
                 description: 'Hambúrguer 180g, pimenta jalapeño, queijo pepper jack, maionese apimentada',
                 price: 40.00,
                 emoji: '🌶️',
+                image: 'img/hamburguer-picante.jpg',
                 category: 'premium'
             },
+
+
             {
                 id: 5,
                 name: 'Combo Barreto',
                 description: 'Hambúrguer clássico + batata frita + refrigerante 300ml',
                 price: 55.00,
                 emoji: '🍟',
+                image: 'img/combo-barreto.jpg',
                 category: 'combo'
             },
             {
@@ -293,13 +311,15 @@
                 : menuItems.filter(item => item.category === currentFilter);
 
             menuGrid.innerHTML = filtered.map(item => `
-                <div class="menu-item" onclick="openModal(${item.id})">
-                    <div class="menu-item-image">${item.emoji}</div>
+                <div class="menu-item ${item.id === 5 ? 'combo-barreto' : ''} ${item.id === 2 ? 'barreto-premium' : ''} ${item.id === 4 ? 'barreto-picante' : ''}" onclick="openModal(${item.id})">
+                    <div class="menu-item-image">
+                        ${item.image ? `<img src="${item.image}" alt="${item.name}">` : item.emoji}
+                    </div>
                     <div class="menu-item-content">
                         <div class="menu-item-name">${item.name}</div>
                         <div class="menu-item-description">${item.description}</div>
                         <div class="menu-item-price">R$ ${item.price.toFixed(2)}</div>
-                        <button class="menu-item-btn" onclick="event.stopPropagation()">
+                        <button class="menu-item-btn" onclick="event.stopPropagation(); addToCart(${item.id})">
                             <i class="fas fa-shopping-cart"></i> Adicionar
                         </button>
                     </div>
@@ -321,7 +341,7 @@
         function openModal(itemId) {
             const item = menuItems.find(i => i.id === itemId);
             if (item) {
-                document.getElementById('modalImage').textContent = item.emoji;
+                document.getElementById('modalImage').innerHTML = item.image ? `<img src="${item.image}" alt="${item.name}">` : item.emoji;
                 document.getElementById('modalTitle').textContent = item.name;
                 document.getElementById('modalDescription').textContent = item.description;
                 document.getElementById('modalPrice').textContent = `R$ ${item.price.toFixed(2)}`;
@@ -356,6 +376,130 @@
             e.preventDefault();
             alert('Obrigado! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve!');
             contactForm.reset();
+        });
+
+        // Cart Logic
+        const cart = [];
+        const cartButton = document.getElementById('cartButton');
+        const cartCount = document.getElementById('cartCount');
+        const cartModal = document.getElementById('cartModal');
+        const cartModalClose = document.getElementById('cartModalClose');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartTotalEl = document.getElementById('cartTotal');
+
+        // Generic numeric animator: interpolates from start -> end over duration using ease-out
+        function animateValue(element, start, end, duration = 400, formatter = v => Math.round(v).toString(), onComplete) {
+            if (!element) return;
+            if (element._animFrame) cancelAnimationFrame(element._animFrame);
+            const startTime = performance.now();
+            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+            function step(now) {
+                const t = Math.min((now - startTime) / duration, 1);
+                const eased = easeOutCubic(t);
+                const val = start + (end - start) * eased;
+                element.textContent = formatter(val);
+                if (t < 1) {
+                    element._animFrame = requestAnimationFrame(step);
+                } else {
+                    element._animFrame = null;
+                    if (onComplete) onComplete();
+                }
+            }
+            element._animFrame = requestAnimationFrame(step);
+        }
+
+        function updateCartCount() {
+            const totalQty = cart.reduce((sum, it) => sum + it.qty, 0);
+            const current = parseInt(cartCount.textContent, 10) || 0;
+            animateValue(cartCount, current, totalQty, 350, v => Math.round(v).toString());
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+            }
+            updateCartCount();
+            renderCart();
+        }
+
+        function changeQty(itemId, delta) {
+            const entry = cart.find(c => c.id === itemId);
+            if (!entry) return;
+            entry.qty += delta;
+            if (entry.qty <= 0) removeItem(itemId);
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeItem(itemId) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx !== -1) cart.splice(idx, 1);
+            updateCartCount();
+            renderCart();
+        }
+
+        function renderCart() {
+            if (!cartItemsContainer) return;
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
+                // animate total down to zero
+                const currentTotalEmpty = parseFloat((cartTotalEl.textContent || '0').replace(/[^0-9\-,.]/g, '').replace(',', '.')) || 0;
+                animateValue(cartTotalEl, currentTotalEmpty, 0, 350, v => `R$ ${v.toFixed(2)}`);
+                return;
+            }
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">R$ ${item.price.toFixed(2)}</div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span class="qty">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        <button class="remove-btn" onclick="removeItem(${item.id})">Remover</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+            const currentTotal = parseFloat((cartTotalEl.textContent || '0').replace(/[^0-9\-,.]/g, '').replace(',', '.')) || 0;
+            if (Math.abs(currentTotal - total) > 0.001) {
+                animateValue(cartTotalEl, currentTotal, total, 450, v => `R$ ${v.toFixed(2)}`, () => {
+                    cartTotalEl.classList.add('pop');
+                    setTimeout(() => cartTotalEl.classList.remove('pop'), 350);
+                });
+            }
+        }
+
+        // Cart modal handlers
+        cartButton.addEventListener('click', () => {
+            cartModal.classList.add('active');
+        });
+        cartModalClose.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+        closeCartBtn.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) cartModal.classList.remove('active');
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return alert('Seu carrinho está vazio.');
+            alert('Obrigado! Seu pedido foi recebido. Total: ' + cartTotalEl.textContent);
+            cart.length = 0;
+            updateCartCount();
+            renderCart();
+            cartModal.classList.remove('active');
         });
 
         // Initial Render
