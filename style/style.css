@@ -80,8 +80,8 @@
 
         /* Logo burger emoji sizing */
         .logo span {
-            /* fixed size requested: 2.0rem */
-            font-size: 2rem;
+            /* set emoji size to 4.0rem as requested */
+            font-size: 4rem;
             width: auto;
             height: auto;
             line-height: 1;
@@ -96,13 +96,14 @@
         }
 
         .logo h1 {
-            font-size: 1.5rem;
+            font-size: 4rem;
             color: #D4AF37;
             margin: 0;
+            line-height: 1;
         }
 
         .logo p {
-            font-size: 0.7rem;
+            font-size: 1rem;
             color: rgba(212, 175, 55, 0.7);
             margin: 0;
         }
