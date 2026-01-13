@@ -251,6 +251,7 @@
                 description: 'Duplo hambúrguer 180g, bacon crocante, queijo derretido, cebola caramelizada e molho gourmet',
                 price: 55.00,
                 emoji: '🍔',
+                image: 'img/barreto-premiun.jpg',
                 category: 'premium'
             },
             {
@@ -310,7 +311,7 @@
                 : menuItems.filter(item => item.category === currentFilter);
 
             menuGrid.innerHTML = filtered.map(item => `
-                <div class="menu-item ${item.id === 5 ? 'combo-barreto' : ''}" onclick="openModal(${item.id})">
+                <div class="menu-item ${item.id === 5 ? 'combo-barreto' : ''} ${item.id === 2 ? 'barreto-premium' : ''} ${item.id === 4 ? 'barreto-picante' : ''}" onclick="openModal(${item.id})">
                     <div class="menu-item-image">
                         ${item.image ? `<img src="${item.image}" alt="${item.name}">` : item.emoji}
                     </div>

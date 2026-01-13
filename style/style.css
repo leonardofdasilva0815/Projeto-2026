@@ -384,13 +384,59 @@
             display: block;
         }
 
-        /* Smaller card image for Combo Barreto */
+        /* Combo Barreto: use same image area as others and fit the image without cropping */
         .menu-item.combo-barreto .menu-item-image {
-            height: 130px; /* reduced height */
+            height: 200px; /* match default card image height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center;
         }
 
-        @media (min-width: 1024px) {
-            .menu-item.combo-barreto .menu-item-image { height: 150px; }
+        .menu-item.combo-barreto .menu-item-image img {
+            /* fit inside the area without filling it */
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+        }
+
+        /* Barreto Premium: keep default card size but show image without filling the entire area */
+        .menu-item.barreto-premium .menu-item-image {
+            height: 200px; /* same as default */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center;
+        }
+
+        .menu-item.barreto-premium .menu-item-image img {
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+        }
+
+        /* Barreto Picante: keep default card size but show image without filling the entire area */
+        .menu-item.barreto-picante .menu-item-image {
+            height: 200px; /* same as default */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center;
+        }
+
+        .menu-item.barreto-picante .menu-item-image img {
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
         }
 
         .menu-item-content {
