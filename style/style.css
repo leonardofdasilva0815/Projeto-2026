@@ -80,19 +80,19 @@
 
         /* Logo burger emoji sizing */
         .logo span {
-            /* responsive sizing to fit the header: min 1.8rem, prefer viewport-based, max 3rem */
-            font-size: clamp(1.8rem, 2.8vw, 3rem);
-            width: 3.2rem;
-            height: 3.2rem;
+            /* fixed size requested: 2.0rem */
+            font-size: 2rem;
+            width: auto;
+            height: auto;
             line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* slightly larger on wide screens */
+        /* keep default behavior on very wide screens */
         @media (min-width: 1024px) {
-            .logo span { width: 3.6rem; height: 3.6rem; }
+            .logo span { width: auto; height: auto; }
         }
 
         .logo h1 {
