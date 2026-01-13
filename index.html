@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hamburgueria Barreto - Os melhores hambúrgueres artesanais da cidade">
+    <title>Hamburgueria Barreto | Hambúrgueres Artesanais</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-image: url(img/hamburguer-artesanal.jpg);
+            width: auto;
+            background-repeat: no-repeat;          /* não repete */
+            background-position: center center;    /* centralizada */
+            background-size: cover;                /* cobre o viewport */
+            background-attachment: fixed;   
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span>🍔</span>
+                <div>
+                    <h1>BARRETO</h1>
+                    <p>Hambúrgueres Artesanais</p>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="navMenu">
+                <a href="#menu">Menu</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>HAMBURGUERIA BARRETO</h2>
+            <p>Os Melhores Hambúrgueres Artesanais da Cidade</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Ver Cardápio</a>
+                <a href="#contato" class="btn btn-secondary">Fazer Pedido</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="menu-container">
+            <h2 class="section-title">NOSSO CARDÁPIO</h2>
+            <p class="section-subtitle">Hambúrgueres artesanais feitos com ingredientes premium</p>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="classico">Clássicos</button>
+                <button class="filter-btn" data-filter="premium">Premium</button>
+                <button class="filter-btn" data-filter="combo">Combos</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>SOBRE A BARRETO</h2>
+                <p>Desde 2015, a Hamburgueria Barreto é sinônimo de qualidade e sabor autêntico. Cada hambúrguer é preparado com ingredientes selecionados e muito cuidado.</p>
+                <p>Acreditamos que um bom hambúrguer vai além da carne - é uma experiência completa de sabores, texturas e aromas que combinam perfeitamente.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">9+</div>
+                        <div class="stat-label">Anos de Experiência</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Clientes Satisfeitos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Receitas Exclusivas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">🍔</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="section-title" style="text-align: left;">ENTRE EM CONTATO</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Localização</h3>
+                        <p>Rua Santos Dumont, 166<br>Jardim Santo Eduardo - SP</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>Telefone</h3>
+                        <p>(11) 982278130<br>(11) 4002-7890</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>contato@barretoburgers.com.br</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3>Horário de Funcionamento</h3>
+                        <p>Segunda a Quinta: 11h - 23h<br>
+                        Sexta e Sábado: 11h - 00h<br>
+                        Domingo: 12h - 22h</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BARRETO</h3>
+                <p>Os melhores hambúrgueres artesanais da cidade.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <a href="#menu">Cardápio</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top: 1px solid #333; padding-top: 2rem; margin-top: 2rem;">
+            <p>&copy; 2024 Hamburgueria Barreto. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-image" id="modalImage">🍔</div>
+            <h2 class="modal-title" id="modalTitle">Título</h2>
+            <p class="modal-description" id="modalDescription">Descrição</p>
+            <p class="modal-price" id="modalPrice">R$ 0.00</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="modalAddBtn">Adicionar ao Carrinho</button>
+                <button class="btn btn-secondary" id="modalCloseBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menu Data
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Barreto Clássico',
+                description: 'Hambúrguer 180g, queijo cheddar, alface, tomate, cebola e molho especial',
+                price: 35.00,
+                emoji: '🍔',
+                category: 'classico'
+            },
+            {
+                id: 2,
+                name: 'Barreto Premium',
+                description: 'Duplo hambúrguer 180g, bacon crocante, queijo derretido, cebola caramelizada e molho gourmet',
+                price: 55.00,
+                emoji: '🍔',
+                category: 'premium'
+            },
+            {
+                id: 3,
+                name: 'Barreto Bacon',
+                description: 'Hambúrguer 180g, 3 fatias de bacon, queijo suíço, maionese de alho',
+                price: 45.00,
+                emoji: '🥓',
+                category: 'classico'
+            },
+            {
+                id: 4,
+                name: 'Barreto Picante',
+                description: 'Hambúrguer 180g, pimenta jalapeño, queijo pepper jack, maionese apimentada',
+                price: 40.00,
+                emoji: '🌶️',
+                category: 'premium'
+            },
+            {
+                id: 5,
+                name: 'Combo Barreto',
+                description: 'Hambúrguer clássico + batata frita + refrigerante 300ml',
+                price: 55.00,
+                emoji: '🍟',
+                category: 'combo'
+            },
+            {
+                id: 6,
+                name: 'Combo Premium',
+                description: 'Hambúrguer premium + batata frita + bebida 500ml + sobremesa',
+                price: 85.00,
+                emoji: '🍰',
+                category: 'combo'
+            }
+        ];
+
+        let currentFilter = 'todos';
+
+        // DOM Elements
+        const menuGrid = document.getElementById('menuGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const modal = document.getElementById('itemModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const contactForm = document.getElementById('contactForm');
+
+        // Render Menu
+        function renderMenu() {
+            const filtered = currentFilter === 'todos' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === currentFilter);
+
+            menuGrid.innerHTML = filtered.map(item => `
+                <div class="menu-item" onclick="openModal(${item.id})">
+                    <div class="menu-item-image">${item.emoji}</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">${item.name}</div>
+                        <div class="menu-item-description">${item.description}</div>
+                        <div class="menu-item-price">R$ ${item.price.toFixed(2)}</div>
+                        <button class="menu-item-btn" onclick="event.stopPropagation()">
+                            <i class="fas fa-shopping-cart"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Menu
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderMenu();
+            });
+        });
+
+        // Modal Functions
+        function openModal(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (item) {
+                document.getElementById('modalImage').textContent = item.emoji;
+                document.getElementById('modalTitle').textContent = item.name;
+                document.getElementById('modalDescription').textContent = item.description;
+                document.getElementById('modalPrice').textContent = `R$ ${item.price.toFixed(2)}`;
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Mobile Menu Toggle
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Form Submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Obrigado! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve!');
+            contactForm.reset();
+        });
+
+        // Initial Render
+        renderMenu();
+    </script>
+</body>
+</html>
